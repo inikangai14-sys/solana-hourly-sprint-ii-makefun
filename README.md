@@ -20,11 +20,16 @@ regime-symmetric effects:
 - **Trend-scaled exposure.** Base exposure is 93% of equity. A multi-horizon
   market trend score (6h/12h/24h log returns, each scaled per sqrt-hour)
   raises exposure toward 97% in an uptrend and cuts it toward a 35% floor in
-  a persistent downtrend, with a stronger gain on the downside. A drawdown
+  a persistent downtrend. The downside gain is deliberately moderate
+  (5.0, slightly below the 6.0 upside gain): cutting exposure too eagerly on
+  every downtick whipsaws the basket in choppy markets and pays the modelled
+  costs twice, so turnover control is left to the wide drift band below
+  rather than to an aggressive exposure response. A drawdown
   overlay caps exposure at 60% (40%) once equity is down more than 10% (16%)
   from its peak, purely as insurance for the drawdown guardrail.
 - **Periodic rebalancing.** Every 12 bars the basket is traded back to target
-  weights, subject to a drift band (1.5% of equity or 18% of the position),
+  weights, subject to a wide drift band (4.5% of equity or 18% of the
+  position), so only material drift is traded,
   which systematically trims whatever just ran and tops up whatever just
   lagged while keeping turnover — and therefore the 15 bps/side modelled
   costs plus pool impact — contained.

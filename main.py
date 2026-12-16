@@ -38,14 +38,15 @@ BASE_EXPOSURE = 0.93        # invested fraction at a neutral trend reading
 MAX_EXPOSURE = 0.97         # never quite all-in: keeps rotation cash on hand
 MIN_EXPOSURE = 0.35         # floor in a confirmed, persistent downtrend
 TREND_UP_GAIN = 6.0         # exposure response to a positive market trend
-TREND_DOWN_GAIN = 10.0      # stronger response cutting into a downtrend
+TREND_DOWN_GAIN = 5.0       # moderate cut into a downtrend: anti-whipsaw, the
+                            # wider drift band below does the turnover control
 REBALANCE_EVERY = 12        # bars between target-weight recomputations
 HORIZONS = ((6, 0.45), (12, 0.35), (24, 0.20))  # trend lookbacks, hours
 CONTRARIAN_TILT = -0.10     # mild fade of relative strength (negative = fade)
 TILT_SCALE = 0.004          # trend-score units that make one tilt step
 VOL_POWER = 0.20            # inverse-volatility weighting strength
 MAX_WEIGHT = 0.225          # per-symbol target cap (harness cap is 0.25)
-BAND_ABS = 0.015            # ignore drifts under 1.5% of equity ...
+BAND_ABS = 0.045            # ignore drifts under 4.5% of equity ...
 BAND_REL = 0.18             # ... or under 18% of the position's own size
 MIN_ORDER_USD = 40.0        # dust floor; harness minimum notional is 1 USDC
 BUY_MAX_SLIPPAGE_BPS = 300
